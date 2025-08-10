@@ -1,0 +1,73 @@
+:root {
+  --body-font-family: 'Adobe Clean', helvetica, ubuntu, roboto, noto, sans-serif;
+}
+
+/* CSS Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Typography */
+h1, h4 {
+  font-weight: 400;
+}
+
+/* Font Faces */
+@font-face {
+  font-family: 'adobe-clean';
+  font-style: normal;
+  font-weight: normal;
+  src: local('Adobe Clean'), url('../../fonts/AdobeClean-Regular.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'adobe-clean';
+  font-style: normal;
+  font-weight: 700;
+  src: local('Adobe Clean Black'), url('../../fonts/AdobeClean-Black.otf') format('opentype');
+}
+
+/* Layout Components */
+.cfheading {
+  margin: 0;
+  padding-bottom: 50px;
+}
+
+.layout-wrapper {
+  zoom: 0.7;
+}
+
+.sidebar {
+  position: sticky;
+  background-color: var(--spectrum-gray-50, var(--spectrum-global-color-gray-50));
+  border-right: 1px solid var(--spectrum-global-color-gray-300);
+}
+
+/* Button Styles */
+a.button:any-link, button {
+  font-family: var(--body-font-family);
+  display: inline-block;
+  box-sizing: border-box;
+  text-decoration: none;
+  border: 2px solid transparent;
+  padding: 8px 15px;
+  text-align: center;
+  font-style: normal;
+  font-weight: 600;
+  cursor: pointer;
+  color: #000;
+  background-color: #ffcd11;
+  margin: 16px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: 4px;
+  font-size: 18px;
+  margin-top: 10px;
+  width: 168px;
+}

@@ -1,0 +1,3 @@
+https://experience.adobe.com/?devMode=true#/custom-apps/?localDevUrl=https://20409-275tealwhitefish.adobeio-static.net/index.html?cf=/content/dam/wknd-universal/en/fragments/promotions/discover-next-adventure?variation=main?aemUrl=author-p130802-e1275950.adobeaemcloud.com
+
+https://experience.adobe.com/?devMode=true#/custom-apps/?localDevUrl=https://20409-275tealwhitefish.adobeio-static.net/index.html?cf=${contentFragment.path}?variation=${contentFragment.variation}?aemUrl=author-p130802-e1275950.adobeaemcloud.com
