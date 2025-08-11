@@ -12,9 +12,20 @@ import Card from './Card';
 function App(props) {
   // Extract URL parameters
   const params = new URLSearchParams(document.location.search);
-  const cfId = params.get('cfID') || 'adf3caff-225a-4be8-87ef-1035852214e1'
-  const variationname = params.get('variation') || 'main';
-  const aemUrl = params.get('aemUrl');
+  let paramStr = params.get('cfID');
+  paramStr = paramStr.replaceAll('%26', '&').replaceAll('%3D', '=').replaceAll('%3F', '?');
+  const paramArray = paramStr.split('?');
+
+  const paramObject = {};
+  paramArray.forEach(param => {
+    const [key, value] = param.split('=');
+    if (key && value) {
+      paramObject[key] = decodeURIComponent(value);
+    }
+  });
+  const cfId = paramObject.cfID || 'adf3caff-225a-4be8-87ef-1035852214e1';
+  const variationname = paramObject.variation || 'main';
+  const aemUrl = paramObject.aemUrl;
   const aemauthorurl = aemUrl || 'author-p130802-e1275950.adobeaemcloud.com';
 
   const [content, setContent] = useState({});
@@ -49,7 +60,7 @@ function App(props) {
         'Content-Type': 'application/json'
       }
     };
-    console.log(url);
+    console.log('requesting content fragment from:', url);
     try {
       const response = await fetch(`${url}?ts=${Math.random() * 1000}`, options);
 
@@ -58,6 +69,10 @@ function App(props) {
       }
 
       const contentfragment = await response.json();
+      if( contentfragment.errors && contentfragment.errors.length > 0) {
+        throw new Error(`GraphQL error: ${contentfragment.errors.map(e => e.message)}`);
+      }
+  
       console.log(contentfragment);
 
       const items = contentfragment.data.ctaById.item
@@ -84,11 +99,12 @@ function App(props) {
 
         return content;
       } else {
-        throw new Error('No content fragment data received');
+        console.log(contentfragment);
+        throw new Error(contentfragment || 'No content fragment found');
       }
     } catch (error) {
+      throw new Error(`Error fetching content fragment: ${error.message}`);
       console.error('Error fetching content fragment:', error);
-      // Set default content on error
     }
   };
 

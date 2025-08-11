@@ -8,13 +8,10 @@ import EditIcon from '@spectrum-icons/workflow/Edit';
 import HomeIcon from '@spectrum-icons/workflow/Home';
 
 function SideBar({ variationname, contentfragment, aemauthorurl }) {
-  console.log('Content Fragment:', contentfragment);
-  const [variation, setVariation] = useState('main');
+  const [variation, setVariation] = useState(contentfragment._variation);
   const cfpath = contentfragment._path || '';
   const cfID = contentfragment._id || '';
   const [language, setLanguage] = useState(cfpath.indexOf('/en/') !== -1 ? 'en' : 'es');
-  console.log('Language:', language);
-
   const showDetails = cfpath ? cfpath.includes('/content/dam/') : 'true';
 
   const extractImageInfo = () => {
@@ -38,9 +35,27 @@ function SideBar({ variationname, contentfragment, aemauthorurl }) {
 
   const updateVariation = (selectedVariation) => {
     setVariation(selectedVariation);
-    const searchParams = new URLSearchParams(document.location.search);
-    searchParams.set('variation', selectedVariation);
-    window.location.search = searchParams.toString();
+    const params = new URLSearchParams(window.location.search);
+    let paramStr = params.get('cfID');
+    params.delete('cfID');
+    paramStr = paramStr.replaceAll('%26', '&').replaceAll('%3D', '=').replaceAll('%3F', '?');
+    const paramArray = paramStr.split('?');
+
+    const paramObject = {};
+    paramArray.forEach(param => {
+      const [key, value] = param.split('=');
+      if (key && value) {
+        paramObject[key] = decodeURIComponent(value);
+      }
+    });
+
+    const cfId = paramObject.cfID || 'adf3caff-225a-4be8-87ef-1035852214e1';
+    const variationname = selectedVariation; //paramObject.variation || 'main';
+    const aemUrl = paramObject.aemUrl;
+    // const aemauthorurl = aemUrl || 'author-p130802-e1275950.adobeaemcloud.com';
+    // const search = `cfID=${cfId}?variation=${variationname}?aemUrl=${aemUrl}`;
+    params.set('cfID', `${cfId}?variation=${variationname}?aemUrl=${aemUrl}`);
+    window.location.search = params.toString();
   };
 
   const prettifyString = (word) => {
