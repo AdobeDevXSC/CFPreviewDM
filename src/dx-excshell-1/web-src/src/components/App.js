@@ -13,6 +13,7 @@ function App(props) {
   // Extract URL parameters
   const params = new URLSearchParams(document.location.search);
   let paramStr = params.get('cfID');
+  paramStr = 'cfID=' + paramStr
   paramStr = paramStr.replaceAll('%26', '&').replaceAll('%3D', '=').replaceAll('%3F', '?');
   const paramArray = paramStr.split('?');
 
@@ -23,6 +24,7 @@ function App(props) {
       paramObject[key] = decodeURIComponent(value);
     }
   });
+
   const cfId = paramObject.cfID || 'adf3caff-225a-4be8-87ef-1035852214e1';
   const variationname = paramObject.variation || 'main';
   const aemUrl = paramObject.aemUrl;
